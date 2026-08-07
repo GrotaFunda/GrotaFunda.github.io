@@ -145,7 +145,7 @@ function gerarFormulario(eventId, texto, vagas, passou, formulario, elementoEven
         vagasSalvas[eventId] = vagas;
       }
 
-      document.getElementById("eventoTexto").innerHTML = "<b>Leia Atentamente e se inscreva abaixo - Vagas disponíveis: "+ vagasSalvas[eventId] +"</b><br>" + texto.replace(/\n/g, "<br>");
+      document.getElementById("eventoTexto").innerHTML = "<b>Leia atentamente e se inscreva abaixo - Vagas disponíveis: "+ vagasSalvas[eventId] +"</b><br>" + texto.replace(/\n/g, "<br>");
 
       if(vagasSalvas[eventId] > 0){
         document.getElementById("vagasTexto").innerHTML = '<p id="vagas">Vagas disponíveis: ' + vagasSalvas[eventId] + '</p>';
