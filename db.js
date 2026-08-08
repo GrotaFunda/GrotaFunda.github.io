@@ -74,7 +74,7 @@ DB.ref("eventos").once("value").then(function(snapshot) {
     var cor = data.cor;
 
     if(data.formulario){
-      if (Date.parse(data.dia) > Date.now() + 86400000) {
+      if (Date.parse(data.dia) > Date.now() + 43200000) {
         
         if(data.participantes != undefined){
           var vagasLivres = data.limite - Object.keys(data.participantes).length;
