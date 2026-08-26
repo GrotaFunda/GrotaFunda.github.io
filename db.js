@@ -36,7 +36,8 @@ function enviarRegistro(eventId) {
       telefone: telefone,
       enderecoEmail: enderecoEmail,
       alergias: alergias,
-      emergencia: emergencia
+      emergencia: emergencia,
+      presenca: "aguardando"
     });
   
     document.getElementById("nome").value = "";

@@ -311,6 +311,55 @@ label{
         align-items:flex-start;
     }
 }
+
+button:disabled {
+  pointer-events: none; /* Prevents all hovers, clicks, and animations */
+  cursor: not-allowed;  /* Note: pointer-events: none might hide this cursor style */
+  opacity: 0.6;
+}
+
+.participante {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.infoParticipante {
+  flex: 1;
+}
+
+.statusComparecimento {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.statusComparecimento label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  white-space: nowrap;
+}
+
+.statusComparecimento input[type="radio"] {
+  width: auto;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .participante {
+    flex-wrap: wrap;
+  }
+}
+
 </style>
 
 </head>
@@ -593,10 +642,50 @@ label{
           const div = document.createElement("div");
           div.className = "participante";
 
+          var presenca = p.presenca;
+          if(presenca === undefined){
+            presenca = "aguardando";
+          }
+
           div.innerHTML = `
             <b>${p.nome}</b> (${p.idade} anos) - Alergias: ${p.alergias}
             <button onclick="verDetalhes('${idEvento}','${part.key}')">Detalhes</button>
             <button onclick="deletarParticipante('${idEvento}','${part.key}')">Excluir</button>
+            <div class="statusComparecimento">
+              <label>
+                <input
+                  type="radio"
+                  name="status-${part.key}"
+                  value="aguardando"
+                  ${presenca === "aguardando" ? "checked" : ""}
+                  onchange="alterarStatus('${idEvento}', '${part.key}', 'aguardando')"
+                >
+                Aguardando
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="status-${part.key}"
+                  value="compareceu"
+                  ${presenca === "compareceu" ? "checked" : ""}
+                  onchange="alterarStatus('${idEvento}', '${part.key}', 'compareceu')"
+                >
+                Veio
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="status-${part.key}"
+                  value="naoCompareceu"
+                  ${presenca === "naoCompareceu" ? "checked" : ""}
+                  onchange="alterarStatus('${idEvento}', '${part.key}', 'naoCompareceu')"
+                >
+                Faltou
+              </label>
+            </div>
+            <p id="detalhes-${part.key}" class="detalhesParticipante"></p>
           `;
 
           lista.appendChild(div);
@@ -606,19 +695,70 @@ label{
       });
     }
 
-    function verDetalhes(eventoId, participanteId) {
-      db.ref(`eventos/${eventoId}/participantes/${participanteId}`).once("value").then(snap => {
-        const p = snap.val();
-        alert(`
-          Nome: ${p.nome}
-          Idade: ${p.idade}
-          Telefone: ${p.telefone}
-          Email: ${p.enderecoEmail}
-          Alergias: ${p.alergias}
-          Emergência: ${p.emergencia}
-        `);
-      });
+    function alterarStatus(idEvento, participanteId, novoStatus) {
+        
+      db.ref(`eventos/${idEvento}/participantes/${participanteId}`)
+        .update({
+          presenca: novoStatus
+        })
+        .then(() => {
+
+          // Procura os radios desse participante
+          const radios = document.querySelectorAll(
+            `input[name="status-${participanteId}"]`
+          );
+
+          // Procura o container dos radios
+          const container = radios[0]?.closest(".statusComparecimento");
+
+          if (!container) return;
+
+          // Remove um "salvo" anterior, caso exista
+          const salvoAnterior = container.querySelector(".statusSalvo");
+          if (salvoAnterior) {
+            salvoAnterior.remove();
+          }
+
+          // Cria o indicador
+          const salvo = document.createElement("span");
+          salvo.className = "statusSalvo";
+          salvo.innerText = "✓ Salvo";
+
+          container.appendChild(salvo);
+
+          // Remove depois de 2 segundos
+          setTimeout(() => {
+            salvo.remove();
+          }, 2000);
+
+        })
+        .catch(error => {
+          alert("Erro ao atualizar status: " + error.message);
+        });
     }
+
+function verDetalhes(eventoId, participanteId) {
+  db.ref(`eventos/${eventoId}/participantes/${participanteId}`)
+    .once("value")
+    .then(snap => {
+
+      const p = snap.val();
+      const detalhes = document.getElementById(`detalhes-${participanteId}`);
+
+      if(detalhes.innerHTML == ""){
+        detalhes.innerHTML = `
+          <b>Nome:</b> ${p.nome}<br>
+          <b>Idade:</b> ${p.idade}<br>
+          <b>Telefone:</b> ${p.telefone}<br>
+          <b>Email:</b> ${p.enderecoEmail}<br>
+          <b>Alergias:</b> ${p.alergias}<br>
+          <b>Emergência:</b> ${p.emergencia}
+        `;
+      }else{
+        detalhes.innerHTML = "";
+      }
+    });
+}
 
     function deletarParticipante(eventoId, participanteId) {
       if (confirm("Tem certeza que deseja excluir este participante?")) {
@@ -681,7 +821,7 @@ label{
           <input type="checkbox" id="semFormularioEd" style="width:auto" ${ev.formulario ? "" : "checked"}>
           <label for="semFormularioEd">Evento sem formulário de inscrição</label>
 
-          <textarea id="textoEd">${ev.texto}</textarea>
+          <textarea id="textoEd" rows="15" cols="50">${ev.texto}</textarea>
 
           <button onclick="salvarEdicao('${idEvento}')">Salvar</button>
           <button onclick="carregarEventos()">Cancelar</button>
