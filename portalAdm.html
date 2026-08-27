@@ -52,7 +52,6 @@ header h2{
 }
 
 #container{
-  max-width:1000px;
   margin:28px auto;
   padding:0 20px 40px;
 }
@@ -214,7 +213,7 @@ label{
   }
 
   #container{
-    margin:20px auto;
+    margin:20px 5%;
     padding:0 15px 30px;
   }
 
@@ -362,6 +361,17 @@ button:disabled {
   }
 }
 
+@media print {
+  body {
+    /* Scale the page down to 75% of its original size */
+    transform: scale(0.75);
+    /* Ensure the scaling anchors to the top-left corner */
+    transform-origin: 0 0;
+    /* Optional: Expand width to compensate for space lost to scaling */
+    width: 125%; 
+  }
+}
+
 </style>
 
 </head>
@@ -382,6 +392,7 @@ button:disabled {
     <div id="admin-area" style="display:none;">
       <button onclick="carregarEventos()">Ver Eventos</button>
       <button onclick="mostrarFormularioNovoEvento()">Novo Evento</button>
+      <button onclick="print()">Imprimir Tela</button>
       <button onclick="logout()">Sair</button>
 
       <div id="lista-eventos"></div>
@@ -650,9 +661,9 @@ button:disabled {
           }
 
           div.innerHTML = `
-            <b>${p.nome}</b> (${p.idade} anos) - Alergias: ${p.alergias}
             <button onclick="verDetalhes('${idEvento}','${part.key}')">Detalhes</button>
             <button onclick="deletarParticipante('${idEvento}','${part.key}')">Excluir</button>
+            <b>${p.nome}</b> (${p.idade} anos) - Alergias: ${p.alergias}
             <div class="statusComparecimento">
               <label>
                 <input
