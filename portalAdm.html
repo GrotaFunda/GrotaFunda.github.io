@@ -9,7 +9,7 @@
   <script src="https://www.gstatic.com/firebasejs/11.0.1/firebase-database-compat.js"></script>
 
 <style>
-  :root{
+:root{
   --primary:#3b82f6;
   --primary-dark:#2563eb;
   --danger:#ef4444;
@@ -19,12 +19,6 @@
   --border:#e5e7eb;
   --text:#1f2937;
   --muted:#6b7280;
-}
-
-button:disabled{
-  opacity:.7;
-  cursor:wait;
-  transform:none;
 }
 
 *{
@@ -52,6 +46,7 @@ header h2{
 }
 
 #container{
+  max-width:1000px;
   margin:28px auto;
   padding:0 20px 40px;
 }
@@ -65,10 +60,10 @@ button{
   background:var(--primary);
   color:white;
   border:none;
-  padding:9px 16px;
+  padding:8px 14px;
   border-radius:8px;
   cursor:pointer;
-  margin:5px 5px 10px 0;
+  margin:4px 4px 4px 0;
   font-size:14px;
   font-weight:500;
   transition:background .15s ease,transform .08s ease;
@@ -81,6 +76,13 @@ button:hover{
 
 button:active{
   transform:translateY(0);
+}
+
+button:disabled{
+  pointer-events:none;
+  cursor:not-allowed;
+  opacity:.6;
+  transform:none;
 }
 
 #limpaArquivo{
@@ -97,7 +99,7 @@ a{
 
 a button{
   display:block;
-  margin:25px auto;
+  margin:20px auto 30px;
 }
 
 .evento{
@@ -117,12 +119,19 @@ a button{
 .evento h4{
   font-size:17px;
   font-weight:600;
-  margin-bottom:6px;
+  margin:0;
 }
 
 .evento p{
-  margin:4px 0;
+  margin:5px 0;
   font-size:14px;
+}
+
+.cabecalhoEvento{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
 }
 
 .participante{
@@ -132,6 +141,78 @@ a button{
   padding:10px 12px;
   margin:8px 0;
   font-size:14px;
+
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.infoParticipante{
+  flex:1 1 auto;
+  min-width:180px;
+}
+
+.statusComparecimento{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-left:auto;
+  flex:0 1 auto;
+}
+
+.statusComparecimento label{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin:0;
+  padding:5px 8px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:#fff;
+  white-space:nowrap;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.statusComparecimento input[type="radio"]{
+  width:auto;
+  margin:0;
+  cursor:pointer;
+}
+
+.statusSalvo{
+  color:#16a34a;
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap;
+  animation:aparecerSalvo .2s ease;
+}
+
+@keyframes aparecerSalvo{
+  from{
+    opacity:0;
+    transform:translateX(-3px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+.detalhesParticipante{
+  display:none;
+  flex:0 0 100%;
+  width:100%;
+  margin:8px 0 0;
+  padding:10px 12px;
+  background:#f3f4f6;
+  border-radius:6px;
+  border-left:3px solid var(--primary);
+  font-size:13px;
+  line-height:1.7;
 }
 
 input,
@@ -155,6 +236,7 @@ textarea:focus{
 
 textarea{
   resize:vertical;
+  min-height:180px;
 }
 
 #login-area,
@@ -187,13 +269,18 @@ label{
 
 #seletorCores,
 #seletorCoresEd{
-  display:flex;
+  display:flex !important;
+  align-items:center;
   gap:10px;
   flex-wrap:wrap;
+  margin-bottom:10px;
 }
 
 #seletorCores div,
 #seletorCoresEd div{
+  flex:0 0 30px;
+  width:30px;
+  height:30px;
   transition:transform .12s ease;
 }
 
@@ -203,68 +290,122 @@ label{
 }
 
 /* ==========================================
-   TABLETS
+   TABLET
 ========================================== */
 
 @media (max-width:900px){
 
   header{
-    padding:16px;
+    padding:16px 20px;
   }
 
   #container{
-    margin:20px 5%;
+    margin:20px auto;
     padding:0 15px 30px;
+  }
+
+  .participante{
+    gap:7px;
+  }
+
+  .statusComparecimento{
+    margin-left:0;
   }
 
 }
 
 /* ==========================================
-   CELULARES
+   CELULAR
 ========================================== */
 
 @media (max-width:650px){
 
+  header{
+    padding:14px 16px;
+  }
+
   header h2{
+    font-size:20px;
     text-align:center;
   }
 
   #container{
+    margin:12px auto;
     padding:0 10px 25px;
   }
 
   #login-area,
   #admin-area,
   #form-novo-evento{
-    padding:16px;
-  }
-
-  .evento{
     padding:15px;
   }
 
-  .evento > div:first-child{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start !important;
-    gap:6px !important;
+  #login-area{
+    margin:20px auto;
+  }
+
+  .evento{
+    padding:14px;
   }
 
   .evento h4{
-    margin:0;
+    font-size:16px;
   }
 
+  .cabecalhoEvento{
+    align-items:flex-start;
+  }
+
+  /*
+    Os botões NÃO ocupam mais 100% da largura.
+    Eles ficam lado a lado enquanto houver espaço.
+  */
   button{
-    width:100%;
-    margin:6px 0;
+    width:auto;
+    margin:4px 4px 4px 0;
   }
 
-  a button{
-    width:calc(100% - 20px);
+  /*
+    Participante:
+    permite que os controles ocupem linhas diferentes
+    sem deixar nada escapar horizontalmente.
+  */
+  .participante{
+    align-items:flex-start;
+  }
+
+  .infoParticipante{
+    flex:1 1 100%;
+    min-width:0;
+    line-height:1.5;
+  }
+
+  .statusComparecimento{
+    flex:1 1 100%;
+    justify-content:flex-start;
+    margin-left:0;
+    min-width:0;
+  }
+
+  .statusComparecimento label{
+    font-size:12px;
+    padding:5px 7px;
+  }
+
+  .detalhesParticipante{
+    flex-basis:100%;
+  }
+
+  /*
+    Formulário e textarea aproveitam a largura disponível.
+  */
+  input,
+  textarea{
+    font-size:14px;
   }
 
   #limpaArquivo{
-    margin-top:20px;
+    max-width:100%;
   }
 
 }
@@ -275,103 +416,185 @@ label{
 
 @media (max-width:450px){
 
+  #container{
+    padding:0 7px 20px;
+  }
+
+  #admin-area{
+    padding:12px;
+  }
+
   header h2{
-    font-size:1.3rem;
+    font-size:18px;
   }
 
   h3{
-    font-size:1.1rem;
+    font-size:17px;
   }
 
-  .evento h4{
-    font-size:1rem;
+  .evento{
+    padding:12px;
   }
 
-  .evento p,
-  .participante,
-  input,
-  textarea,
-  label,
+  .participante{
+    padding:8px;
+  }
+
+  /*
+    Nos celulares realmente pequenos,
+    os estados podem quebrar dentro da própria
+    área de presença.
+  */
+  .statusComparecimento{
+    gap:4px;
+  }
+
+  .statusComparecimento label{
+    font-size:11px;
+    padding:4px 6px;
+  }
+
   button{
-    font-size:.9rem;
+    font-size:13px;
+    padding:7px 10px;
   }
 
 }
 
-.cabecalhoEvento{
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible{
+  outline:3px solid rgba(59,130,246,.35);
+  outline-offset:2px;
+}
+
+/* ==========================================
+   IMPRESSÃO
+========================================== */
+
+@media print{
+
+  @page{
+    margin:8mm;
+  }
+
+  *{
+    box-shadow:none !important;
+  }
+
+  body{
+    background:white;
+    color:#000;
+    font-size:11px;
+  }
+
+  header{
+    padding:0 0 8px;
+    border-bottom:1px solid #999;
+    margin-bottom:8px;
+  }
+
+  header h2{
+    font-size:16px;
+  }
+
+  #container{
+    max-width:none;
+    margin:0;
+    padding:0;
+  }
+
+  #login-area,
+  #admin-area{
+    border:none;
+    box-shadow:none;
+    padding:0;
+    margin:0;
+  }
+
+  /*
+    Esconde os controles que não têm utilidade no papel.
+  */
+  #admin-area > button,
+  #limpaArquivo,
+  #form-novo-evento,
+  .detalhesParticipante{
+    display:none !important;
+  }
+
+  #lista-eventos{
+    margin:0;
+  }
+
+  #lista-eventos > h3{
+    margin:0 0 6px;
+    font-size:14px;
+  }
+
+  .participante{
     display:flex;
-    align-items:center;
-    gap:10px;
-}
+    flex-wrap:wrap;
+    margin:2px 0;
+    padding:4px 5px;
+    border-radius:0;
+    border:1px solid #ccc;
+    background:white;
+    gap:4px;
+    font-size:10px;
 
-@media (max-width:650px){
-    .cabecalhoEvento{
-        flex-direction:column;
-        align-items:flex-start;
-    }
-}
-
-button:disabled {
-  pointer-events: none; /* Prevents all hovers, clicks, and animations */
-  cursor: not-allowed;  /* Note: pointer-events: none might hide this cursor style */
-  opacity: 0.6;
-}
-
-.participante {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: nowrap;
-}
-
-.infoParticipante {
-  flex: 1;
-}
-
-.statusComparecimento {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: nowrap;
-  flex-shrink: 0;
-  width: 300px;
-  margin-left: auto;
-}
-
-.statusComparecimento label {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin: 0;
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #fff;
-  white-space: nowrap;
-}
-
-.statusComparecimento input[type="radio"] {
-  width: auto;
-  margin: 0;
-}
-
-@media (max-width: 900px) {
-  .participante {
-    flex-wrap: wrap;
+    /*
+      Impede que um participante seja dividido
+      entre duas páginas.
+    */
+    break-inside:avoid;
+    page-break-inside:avoid;
   }
-}
 
-@media print {
-  body {
-    /* Scale the page down to 75% of its original size */
-    transform: scale(0.75);
-    /* Ensure the scaling anchors to the top-left corner */
-    transform-origin: 0 0;
-    /* Optional: Expand width to compensate for space lost to scaling */
-    width: 125%; 
+  .infoParticipante{
+    flex:1 1 auto;
   }
-}
 
+  .statusComparecimento{
+    flex:0 0 auto;
+    margin-left:auto;
+    gap:4px;
+  }
+
+  .statusComparecimento label{
+    border:none;
+    padding:0;
+    background:white;
+    font-size:9px;
+  }
+
+  .statusComparecimento input[type="radio"]{
+    appearance:auto;
+  }
+
+  /*
+    Mantém os controles do participante em uma linha
+    sempre que houver espaço.
+  */
+  .participante button{
+    padding:1px 4px;
+    margin:0;
+    font-size:9px;
+  }
+
+  /*
+    Remove elementos que só existem para interação.
+  */
+  a,
+  button{
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+}
 </style>
 
 </head>
