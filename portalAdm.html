@@ -982,6 +982,7 @@ function verDetalhes(eventoId, participanteId) {
       const detalhes = document.getElementById(`detalhes-${participanteId}`);
 
       if(detalhes.innerHTML == ""){
+        detalhes.style.display = "block";
         detalhes.innerHTML = `
           <b>Nome:</b> ${p.nome}<br>
           <b>Idade:</b> ${p.idade}<br>
@@ -991,6 +992,7 @@ function verDetalhes(eventoId, participanteId) {
           <b>Emergência:</b> ${p.emergencia}
         `;
       }else{
+        detalhes.style.display = "none";
         detalhes.innerHTML = "";
       }
     });
